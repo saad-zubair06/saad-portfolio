@@ -1,0 +1,152 @@
+.ad-login {
+  --ad-text: #e8eeff;
+  --ad-muted: #7c8db5;
+  --ad-faint: #4e5e82;
+  --ad-input: rgba(255, 255, 255, 0.04);
+  --ad-input-bd: rgba(255, 255, 255, 0.1);
+  --ad-primary: #095afa;
+
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  background: #060c19;
+  color: #e8eeff;
+  font-family: var(--font-body);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color-scheme: dark;
+}
+
+.ad-login-glow1,
+.ad-login-glow2,
+.ad-login-grid {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ad-login-glow1 {
+  left: -200px;
+  top: -200px;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(9, 90, 250, 0.35), transparent);
+}
+
+.ad-login-glow2 {
+  right: -160px;
+  bottom: -220px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(26, 179, 255, 0.22), transparent);
+}
+
+.ad-login-grid {
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.ad-login-card {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 36px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  animation: adFadeUp 0.6s ease both;
+}
+
+.ad-login-card .ad-input {
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e8eeff;
+}
+
+.ad-login-title {
+  margin: 28px 0 6px;
+  font: 700 30px var(--font-display);
+  letter-spacing: -0.5px;
+}
+
+.ad-login-sub {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: #7c8db5;
+}
+
+.ad-login-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  margin-top: -15px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  color: #7c8db5;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.ad-login-row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.ad-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #4c8dff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ad-login-error,
+.ad-login-note {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.ad-login-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+.ad-login-note {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+.ad-login-foot {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 12px;
+  color: #5b6b8c;
+}
+
+@media (max-width: 480px) {
+  .ad-login-card {
+    padding: 26px 22px;
+  }
+}

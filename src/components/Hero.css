@@ -1,0 +1,379 @@
+.hero-root {
+  position: relative;
+}
+
+.hero-glow {
+  position: absolute;
+  right: -120px;
+  top: -20px;
+  width: 820px;
+  height: 820px;
+  border-radius: 50%;
+  background: var(--glow);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  padding-top: 24px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+/* ----- Text side ----- */
+.hero-text {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: heroInL 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s infinite;
+}
+
+.hero-small {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.hero-name {
+  font-weight: 700;
+  font-size: 88px;
+  line-height: 0.95;
+  letter-spacing: -3px;
+}
+
+.hero-typing {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  min-height: 1.3em;
+}
+
+.hero-caret {
+  display: inline-block;
+  width: 3px;
+  height: 34px;
+  margin-left: 4px;
+  vertical-align: -4px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+.hero-para {
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-intro {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 22px 9px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.hero-intro-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--btn-shadow);
+}
+
+.hero-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.hero-social {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s;
+}
+
+.hero-social:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* ----- Portrait side ----- */
+.hero-portrait {
+  flex: 1 1 520px;
+  min-width: 0;
+  position: relative;
+  perspective: 1200px;
+  animation: heroInP 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s backwards;
+}
+
+.hero-stage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--st-av);
+  height: var(--st-h);
+  transform-origin: 50% 0;
+}
+
+.hero-anchor {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  pointer-events: none;
+}
+
+.hero-ring {
+  position: absolute;
+  left: 50%;
+  top: var(--st-ring-top);
+  width: var(--st-ring);
+  height: var(--st-ring);
+  margin: calc(var(--st-ring) / -2) 0 0 calc(var(--st-ring) / -2);
+  border-radius: 50%;
+  border: var(--ring-w) solid var(--ring);
+  box-shadow: var(--ring-glow);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 67%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 67%);
+  transition: transform 0.15s ease-out;
+}
+
+.hero-avatar {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--st-av);
+  height: var(--st-av);
+  margin-left: calc(var(--st-av) / -2);
+  transform-origin: 50% 100%;
+  transition: transform 0.2s ease-out;
+  filter: var(--img-filter);
+}
+
+.hero-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  transition: opacity 0.18s ease-out;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}
+
+.hero-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: var(--st-orbit-top);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: transform 0.15s ease-out;
+}
+
+.hero-orbit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: orbit 40s linear infinite;
+}
+
+.hero-chip-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.hero-chip-counter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  animation: orbitRev 40s linear infinite;
+}
+
+.hero-chip-pos {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  transform: translate(-50%, -50%);
+}
+
+.hero-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hero-chip-badge {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.hero-chip.is-small {
+  gap: 5px;
+  padding: 4px 9px 4px 4px;
+  font-size: 10px;
+}
+
+.hero-chip.is-small .hero-chip-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  font-size: 8px;
+}
+
+.hero-scroll {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 32px 40px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero-scroll a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ----- Tablet ----- */
+@media (max-width: 1100px) {
+  .hero-text {
+    flex: 1 1 360px;
+  }
+  .hero-portrait {
+    flex: 1 1 380px;
+  }
+  .hero-name {
+    font-size: 72px;
+  }
+  .hero-typing {
+    font-size: 30px;
+  }
+}
+
+/* ----- Phone: portrait on top, text below ----- */
+@media (max-width: 767px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 8px;
+  }
+  .hero-portrait {
+    order: -1;
+    flex: none;
+    width: 100%;
+  }
+  .hero-text {
+    flex: none;
+    gap: 16px;
+    padding-top: 24px;
+  }
+  .hero-badge {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .hero-name {
+    font-size: 52px;
+    letter-spacing: -2px;
+  }
+  .hero-typing {
+    font-size: 24px;
+    letter-spacing: 0;
+  }
+  .hero-caret {
+    width: 2px;
+    height: 22px;
+    vertical-align: -3px;
+  }
+  .hero-para {
+    font-size: 15px;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-intro {
+    justify-content: center;
+    padding: 9px;
+  }
+  .hero-glow {
+    width: 480px;
+    height: 480px;
+    right: -160px;
+  }
+  .hero-scroll {
+    display: none;
+  }
+}
