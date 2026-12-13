@@ -1,0 +1,161 @@
+/* ---------- Start-up loading screen: 3D ring with the logo in the middle ---------- */
+.ld {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  transition: opacity 0.55s ease, visibility 0.55s;
+}
+.ld.leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ld-glow {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 28%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+.ld-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.55s;
+}
+.ld.leaving .ld-inner {
+  transform: scale(1.08) translateY(-8px);
+  filter: blur(3px);
+}
+
+/* Ring + logo */
+.ld-stage {
+  position: relative;
+  width: 200px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.ld-ring {
+  position: absolute;
+  left: 0;
+  top: -25px;
+  width: 200px;
+  height: 200px;
+  perspective: 650px;
+}
+.ld-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(62deg) rotateZ(0deg);
+  animation: ldSpin 5s linear infinite;
+}
+@keyframes ldSpin {
+  to {
+    transform: rotateX(62deg) rotateZ(-360deg);
+  }
+}
+
+.ld-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ld-layer circle {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 85px 85px;
+}
+.ld-track {
+  stroke: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.ld-arc {
+  stroke: url(#ldGrad);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 85%, transparent));
+}
+.ld-arc-depth {
+  stroke: color-mix(in srgb, var(--primary) 70%, #000);
+}
+
+/* Soft light under the ring */
+.ld-floor {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 78%;
+  height: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 50%, transparent);
+  filter: blur(18px);
+  opacity: 0.75;
+}
+
+/* Logo standing in the middle of the ring */
+.ld-logo {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-top: -34px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 72%, #fff), var(--primary));
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--primary) 50%, transparent);
+  animation: ldFloat 2.6s ease-in-out infinite;
+}
+@keyframes ldFloat {
+  0%,
+  100% {
+    transform: perspective(400px) rotateY(-16deg) translateY(0);
+  }
+  50% {
+    transform: perspective(400px) rotateY(16deg) translateY(-7px);
+  }
+}
+
+/* Percentage */
+.ld-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.ld-word {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+.ld-pct {
+  min-width: 3.2ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-spin,
+  .ld-logo {
+    animation: none;
+  }
+}

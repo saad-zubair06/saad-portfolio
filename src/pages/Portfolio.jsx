@@ -12,11 +12,13 @@ import Skills from '../components/Skills.jsx'
 import Projects from '../components/Projects.jsx'
 import Services from '../components/Services.jsx'
 import Contact from '../components/Contact.jsx'
+import Loader from '../components/Loader.jsx'
 
 export default function Portfolio() {
   const { theme, toggleTheme } = useTheme()
   const { loading, content, skills, education, certificates, projects, services, error } = useSiteData()
   const [active, setActive] = useState('home')
+  const [booted, setBooted] = useState(false) // loader finished and faded out
   const [trans, setTrans] = useState(null) // 'out' | 'in' | null
   const [transLabel, setTransLabel] = useState('')
   const [introSignal, setIntroSignal] = useState(0)
@@ -124,28 +126,7 @@ export default function Portfolio() {
     return () => io.disconnect()
   }, [loading, navItems.length])
 
-  if (loading) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-        <span
-          style={{
-            width: 56,
-            height: 56,
-            borderRadius: 999,
-            display: 'grid',
-            placeItems: 'center',
-            background: 'var(--primary)',
-            color: '#fff',
-            fontFamily: 'var(--font-display)',
-            fontWeight: 700,
-            animation: 'pulse 1.4s infinite',
-          }}
-        >
-          SZ
-        </span>
-      </div>
-    )
-  }
+  if (loading) return <Loader />
 
   if (content.site?.maintenance && !isAdmin) {
     return (
@@ -184,6 +165,13 @@ export default function Portfolio() {
 
   return (
     <>
+      {!booted && (
+        <Loader
+          done
+          onDone={() => setBooted(true)}
+          logo={content.branding?.logoText || 'SZ'}
+        />
+      )}
       <Navbar
         items={navItems}
         active={active}
